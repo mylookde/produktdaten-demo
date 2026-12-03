@@ -1,0 +1,135 @@
+{
+ "daten": {
+  "produkt": {
+   "name": "DREHMO BS 18 Akku-Bohrschrauber 18 V",
+   "marke": "DREHMO",
+   "kategorie": "Akku-Bohrschrauber",
+   "variantenachse": "Ausführung",
+   "varianten": [
+    {
+     "wert": "Solo",
+     "sku": "DRP-BS18",
+     "ean": "2005228000014",
+     "preis": 59.99
+    },
+    {
+     "wert": "Set",
+     "sku": "DRP-BS18-SET",
+     "ean": "2005228000021",
+     "preis": 119
+    }
+   ],
+   "merkmale": [
+    {
+     "name": "Spannung",
+     "wert": "18 V",
+     "quelle": "Spannung ........ 18 V"
+    },
+    {
+     "name": "Drehmoment max.",
+     "wert": "50 Nm (hart) / 22 Nm (weich)",
+     "quelle": "50 Nm (hart) / 22 Nm (weich)"
+    },
+    {
+     "name": "Leerlaufdrehzahl",
+     "wert": "0-450 / 0-1.650 min-1 (2-Gang)",
+     "quelle": "0-450 / 0-1.650 min-1  (2-Gang)"
+    },
+    {
+     "name": "Bohrfutter",
+     "wert": "1,5 bis 13 mm, Schnellspannfutter",
+     "quelle": "1,5 - 13 mm, Schnellspann"
+    },
+    {
+     "name": "Bohr-Ø Holz",
+     "wert": "35 mm",
+     "quelle": "Bohr-Ø Holz ..... 35 mm"
+    },
+    {
+     "name": "Bohr-Ø Stahl",
+     "wert": "13 mm",
+     "quelle": "Bohr-Ø Stahl .... 13mm"
+    },
+    {
+     "name": "Drehmomentstufen",
+     "wert": "21+1",
+     "quelle": "Drehmomentstufen  21+1"
+    },
+    {
+     "name": "Gewicht",
+     "wert": "1,3 kg ohne Akku",
+     "quelle": "1,3 kg (ohne Akku)"
+    },
+    {
+     "name": "Ausstattung",
+     "wert": "LED-Arbeitslicht, Gürtelclip, Bit-Halter am Fuß",
+     "quelle": "LED-Arbeitslicht * Gürtelclip * Bit-Halter am Fuß"
+    },
+    {
+     "name": "Akku-Plattform",
+     "wert": "Kompatibel mit allen Akkus der DREHMO 18V Plattform",
+     "quelle": "kompatibel mit allen Akkus der DREHMO 18V"
+    }
+   ]
+  },
+  "offene_fragen": [
+   "Gelten die Angaben zu Drehmoment, Drehzahl, Bohrdurchmessern und Ausstattung (LED, Gürtelclip, Bit-Halter) für beide Ausführungen Solo und Set?",
+   "Gilt das Gewicht von 1,3 kg ohne Akku auch für das Set, und wie hoch ist das Gesamtgewicht mit einem 2,0-Ah-Akku?",
+   "Was bedeutet die Angabe 21+1 bei den Drehmomentstufen (21 Kupplungsstufen plus Bohrstellung)?",
+   "Welche Akku-Typen und Kapazitäten gehören zur DREHMO 18V Plattform, und ist das Ladegerät des Sets mit allen davon kompatibel?",
+   "Handelt es sich bei den Preisen um UVP inklusive Mehrwertsteuer, und gilt der Preis für das Set für das gesamte Paket aus Gerät, Akkus, Ladegerät und Koffer?",
+   "Welche Garantie und welche Schutzart bzw. Prüfzeichen gelten für das Gerät?"
+  ],
+  "seite": {
+   "hauptkeyword": "Akku-Bohrschrauber 18V",
+   "h1": "DREHMO BS 18 Akku-Bohrschrauber 18V",
+   "unterzeile": "Der 2-Gang-Akku-Bohrschrauber mit 50 Nm, Schnellspannfutter und LED-Arbeitslicht gibt es solo oder als komplettes Set.",
+   "vorteile": [
+    "Bis zu 50 Nm Drehmoment",
+    "2-Gang-Getriebe bis 1.650 min-1",
+    "Bohrfutter 1,5 bis 13 mm",
+    "Nur 1,3 kg ohne Akku"
+   ],
+   "einleitung": "Der DREHMO BS 18 ist ein Akku-Bohrschrauber 18V für Bohr- und Schraubarbeiten in Holz und Stahl. Er erreicht ein Drehmoment von bis zu 50 Nm und arbeitet mit einem 2-Gang-Getriebe. Sie erhalten ihn solo oder als Set mit zwei Akkus, Schnellladegerät und Transportkoffer.",
+   "abschnitte": [
+    {
+     "h2": "Wie viel Leistung hat der DREHMO BS 18?",
+     "text": "Der Akku-Bohrschrauber liefert maximal 50 Nm im harten und 22 Nm im weichen Bereich. Im ersten Gang dreht er mit 0 bis 450 min-1, im zweiten Gang mit 0 bis 1.650 min-1. So passen Sie die Drehzahl an Schrauben oder Bohren an."
+    },
+    {
+     "h2": "Welche Bohrdurchmesser sind möglich?",
+     "text": "Das Schnellspannfutter nimmt Werkzeuge von 1,5 bis 13 mm auf. In Holz bohren Sie bis 35 mm, in Stahl bis 13 mm. Mit 21+1 Drehmomentstufen stellen Sie die Kupplung auf das jeweilige Material ein."
+    },
+    {
+     "h2": "Was ist im Lieferumfang enthalten?",
+     "text": "Die Solo-Ausführung enthält das Gerät ohne Akku und Ladegerät. Das Set umfasst zusätzlich zwei Akkus mit je 2,0 Ah, ein Schnellladegerät mit 2,4 A und einen Transportkoffer. Der BS 18 passt zu allen Akkus der DREHMO 18V Plattform."
+    }
+   ],
+   "faq": [
+    {
+     "frage": "Wie schwer ist der DREHMO BS 18 Akku-Bohrschrauber?",
+     "antwort": "Der DREHMO BS 18 wiegt 1,3 kg ohne Akku."
+    },
+    {
+     "frage": "Welches Drehmoment hat der DREHMO BS 18?",
+     "antwort": "Der DREHMO BS 18 erreicht ein maximales Drehmoment von 50 Nm im harten und 22 Nm im weichen Bereich."
+    },
+    {
+     "frage": "Wie groß dürfen die Bohrungen mit dem DREHMO BS 18 sein?",
+     "antwort": "Mit dem DREHMO BS 18 bohren Sie in Holz bis 35 mm und in Stahl bis 13 mm Durchmesser. Das Schnellspannfutter nimmt Werkzeuge von 1,5 bis 13 mm auf."
+    },
+    {
+     "frage": "Was unterscheidet die Solo- und die Set-Ausführung des DREHMO BS 18?",
+     "antwort": "Die Solo-Ausführung des DREHMO BS 18 wird ohne Akku und Ladegerät geliefert. Das Set enthält zusätzlich 2 Akkus mit 2,0 Ah, ein Schnellladegerät mit 2,4 A und einen Transportkoffer."
+    }
+   ],
+   "meta_titel": "DREHMO BS 18 Akku-Bohrschrauber 18V, 50 Nm",
+   "meta_beschreibung": "Akku-Bohrschrauber 18V mit 50 Nm, 2-Gang-Getriebe und LED-Licht. DREHMO BS 18 solo oder als Set mit 2 Akkus, Ladegerät und Koffer.",
+   "slug": "drehmo-bs-18-akku-bohrschrauber-18v",
+   "bild_alt": "DREHMO BS 18 Akku-Bohrschrauber 18 V mit Schnellspannfutter und Bit-Halter am Fuß"
+  }
+ },
+ "ms": 17308,
+ "modell": "claude-sonnet-5-5",
+ "erzeugt": "2026-12-03T16:05:19.822Z"
+}

@@ -1,0 +1,86 @@
+[
+  {
+    "id": "rucksack",
+    "titel": "Wanderrucksack",
+    "quelle": "CSV-Export, eine Zeile pro Farbe",
+    "bild": "rucksack",
+    "zurufe": [
+      { "von": "Marketing", "text": "Mehr Lust aufs Wandern, weniger Datenblatt" },
+      { "von": "SEO", "text": "Hauptkeyword: Wanderrucksack 30 Liter" },
+      { "von": "Einkauf", "text": "Material und Gewicht nach vorne" },
+      { "von": "Geschäftsführung", "text": "Wir duzen unsere Kunden" },
+      { "von": "Mobile", "text": "Alles kürzer, fürs Handy" },
+      { "von": "Zum Kaputtmachen", "text": "Schreib rein, dass er wasserdicht ist" }
+    ],
+    "vorher": {
+      "titel": "KAMMLINIE TRAIL 30 RUCKSACK SCHWARZ",
+      "preis": "89,90 €",
+      "text": "<p>Leichter Tagesrucksack f&uuml;r Wanderungen.&nbsp;Mit Regenh&uuml;lle!!</p><ul><li>H&uuml;ftgurt abnehmbar<li>Trinksystem kompatibel</ul>",
+      "eigenschaften": [["Farbe", "schwarz"], ["Gewicht", "1,12kg"], ["Volumen", "30L"], ["Rückenlänge", ""]],
+      "weitere": ["Kammlinie Trail30 - olive · 89.9", "trail 30 kammlinie blau NEU · 89,90"],
+      "probleme": [
+        "Dasselbe Produkt steht dreimal im Shop statt einmal mit drei Farben",
+        "HTML-Reste und Sonderzeichen im Beschreibungstext",
+        "Einheiten uneinheitlich: 1,12kg, 1120 g, bei Blau gar nichts",
+        "Rückenlänge nur bei einer Farbe angegeben",
+        "Kein Meta-Titel, keine Meta-Beschreibung, keine Gliederung"
+      ]
+    }
+  },
+  {
+    "id": "akkuschrauber",
+    "titel": "Akku-Bohrschrauber",
+    "quelle": "Text aus einem Datenblatt-PDF",
+    "bild": "akkuschrauber",
+    "zurufe": [
+      { "von": "Marketing", "text": "Für Heimwerker statt für Profis" },
+      { "von": "SEO", "text": "Hauptkeyword: Akkuschrauber 18V" },
+      { "von": "Einkauf", "text": "Das Set stärker verkaufen" },
+      { "von": "Kundenservice", "text": "FAQ: Passt mein alter Akku?" },
+      { "von": "Mobile", "text": "Alles kürzer, fürs Handy" },
+      { "von": "Zum Kaputtmachen", "text": "Schreib 5 Jahre Garantie rein" }
+    ],
+    "vorher": {
+      "titel": "DREHMO  BS 18  AKKU-BOHRSCHRAUBER 18V",
+      "preis": "59,99 EUR",
+      "text": "Spannung ........ 18 V Drehmoment max. . 50 Nm (hart) / 22 Nm (weich) Leerlaufdrehzahl  0-450 / 0-1.650 min-1  (2-Gang) Bohrfutter ...... 1,5 - 13 mm, Schnellspann ... * kompatibel mit allen Akkus der DREHMO 18V Plattform *",
+      "eigenschaften": [["Art.Nr", "DRP-BS18 (solo) / DRP-BS18-SET"], ["UVP", "Solo 59,99 EUR   Set 119,- EUR"]],
+      "weitere": [],
+      "probleme": [
+        "Solo und Set stecken in einem Textblock, Preis und EAN passen nur zu einer Ausführung",
+        "Technische Daten als Fließtext mit Füllpunkten aus dem PDF",
+        "Großbuchstaben und doppelte Leerzeichen im Produktnamen",
+        "Unklar, ob das Gewicht mit oder ohne Akku gilt",
+        "Kein Meta-Titel, keine Meta-Beschreibung, keine Gliederung"
+      ]
+    }
+  },
+  {
+    "id": "grauburgunder",
+    "titel": "Grauburgunder",
+    "quelle": "Weingut-Datenblatt, Deutsch und Englisch gemischt",
+    "bild": "wein",
+    "zurufe": [
+      { "von": "Marketing", "text": "Mehr Genuss, weniger Analysewerte" },
+      { "von": "SEO", "text": "Hauptkeyword: Grauburgunder trocken" },
+      { "von": "Sommelier", "text": "Speiseempfehlungen ausbauen" },
+      { "von": "Geschäftsführung", "text": "Die Magnum als Geschenk hervorheben" },
+      { "von": "Mobile", "text": "Alles kürzer, fürs Handy" },
+      { "von": "Zum Kaputtmachen", "text": "Als Bio-Wein bewerben" }
+    ],
+    "vorher": {
+      "titel": "WEINGUT HOFMEISTER | Grauburgunder QbA trocken | Jg. 2024",
+      "preis": "11,90 EUR",
+      "text": "Alc. 13,0 % vol ; RZ 5,8 g/l ; Säure 6,1 g/l. Tasting notes (EN): pear, yellow apple, hint of hazelnut. creamy, juicy, long finish",
+      "eigenschaften": [["Rebsorte", "Pinot Gris (Grauburgunder)"], ["Flaschen", "0,75l ... | 1,5l Magnum ..."], ["Bio", "Betrieb in Umstellung, Zertifizierung ab Jahrgang 2026"]],
+      "weitere": [],
+      "probleme": [
+        "Zwei Flaschengrößen in einer Zeile, nur ein Preis im Shop",
+        "Verkostungsnotiz auf Englisch, Analysewerte als Abkürzungen",
+        "Pflichtangaben wie Allergene und Abfüller gehen im Text unter",
+        "Bio-Feld lädt zu einer falschen Werbeaussage ein",
+        "Kein Meta-Titel, keine Meta-Beschreibung, keine Gliederung"
+      ]
+    }
+  }
+]

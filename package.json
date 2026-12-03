@@ -1,0 +1,18 @@
+{
+  "name": "produktdaten-demo",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Prototyp: aus unsauberen Lieferantendaten wird eine saubere Produktseite, die sich im Workshop live ändern lässt.",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "dev": "node server.js",
+    "test": "node scripts/test-pruefung.mjs",
+    "vorab": "node scripts/vorab.mjs"
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "^1.16.0"
+  }
+}

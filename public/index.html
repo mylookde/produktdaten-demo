@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Produktdaten-Chaos zur Produktseite · Prototyp</title>
+<meta name="description" content="Prototyp: Aus unsauberen Lieferantendaten wird eine saubere Produktseite, die sich im Workshop live ändern lässt.">
+<meta name="robots" content="noindex">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230d6b5e'/%3E%3Cpath d='M9 11h14M9 16h10M9 21h12' stroke='white' stroke-width='2.6' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css">
+<script type="module" src="app.js"></script>
+</head>
+<body>
+<header class="kopf">
+  <div class="kopf-innen">
+    <p class="kicker">Prototyp · Produktdaten · <a href="https://github.com/mylookde" rel="noopener">Marlon Weber</a></p>
+    <h1>„Unsere Produktdaten sind ein Chaos.“</h1>
+    <p class="lead">Hier ist der Prototyp dazu. Aus unsauberen Lieferantendaten wird eine saubere Produktseite, die Google und KI-Suchen verstehen. Jeder Wunsch aus der Runde ist ein paar Sekunden später umgesetzt, und jede Version bleibt erhalten.</p>
+    <p class="hinweis">Eigenes Beispiel mit erfundenen Produkten, Marken und Daten, kein Kundenprojekt. Die Texte schreibt Claude, die Prüfung läuft als fester Code ohne KI.</p>
+  </div>
+</header>
+
+<nav class="reiter" id="reiter" aria-label="Beispiele"></nav>
+
+<main class="raster">
+  <section class="buehne" id="buehne" aria-live="polite"><p class="laden">Lädt …</p></section>
+  <aside class="werkstatt" id="werkstatt"></aside>
+</main>
+
+<footer class="fuss">
+  <div class="fuss-innen">
+    <h2>So ist es gebaut</h2>
+    <ol class="schritte">
+      <li><b>Aufbereiten.</b> Claude Sonnet 5.5 liest die Rohdaten und liefert ein festes JSON-Format: ein Produkt mit Varianten, Merkmale mit Fundstelle, den Seiteninhalt und offene Fragen an den Lieferanten.</li>
+      <li><b>Prüfen.</b> Fester Code vergleicht jede Version mit den Rohdaten: Zahlen, Werbeaussagen, SKUs, EAN-Prüfziffern und die Längen für Google. Was nicht belegt ist, wird rot.</li>
+      <li><b>Ändern.</b> Ein Wunsch geht mit dem aktuellen Stand an Claude Haiku 5.5. Zurück kommen nur die geänderten Felder. Deshalb dauert eine Runde Sekunden und nicht Minuten.</li>
+    </ol>
+    <p class="echt"><b>Im echten Projekt</b> kämen die Daten per API aus dem PIM, zum Beispiel Akeneo oder Pimcore, und gingen nach Freigabe durch die Redaktion dorthin zurück. Live geht nichts ohne Freigabe durch einen Menschen.</p>
+  </div>
+</footer>
+</body>
+</html>

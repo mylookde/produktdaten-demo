@@ -1,0 +1,131 @@
+{
+ "daten": {
+  "produkt": {
+   "name": "Kammlinie Trail 30 Rucksack",
+   "marke": "Kammlinie",
+   "kategorie": "Tagesrucksack",
+   "variantenachse": "Farbe",
+   "varianten": [
+    {
+     "wert": "Schwarz",
+     "sku": "KL-TR30-01",
+     "ean": "2004173000018",
+     "preis": 89.9
+    },
+    {
+     "wert": "Oliv",
+     "sku": "KL-TR30-02",
+     "ean": "2004173000025",
+     "preis": 89.9
+    },
+    {
+     "wert": "Blau",
+     "sku": "KL-TR30-03",
+     "ean": "2004173000036",
+     "preis": 89.9
+    }
+   ],
+   "merkmale": [
+    {
+     "name": "Volumen",
+     "wert": "30 l",
+     "quelle": "30L"
+    },
+    {
+     "name": "Gewicht",
+     "wert": "1,12 kg",
+     "quelle": "1,12kg"
+    },
+    {
+     "name": "Material",
+     "wert": "210D Nylon Ripstop, PU-beschichtet",
+     "quelle": "210D Nylon Ripstop, PU beschichtet"
+    },
+    {
+     "name": "Regenhülle",
+     "wert": "im Lieferumfang enthalten",
+     "quelle": "Mit Regenh&uuml;lle!!"
+    },
+    {
+     "name": "Hüftgurt",
+     "wert": "abnehmbar",
+     "quelle": "H&uuml;ftgurt abnehmbar"
+    },
+    {
+     "name": "Trinksystem",
+     "wert": "kompatibel",
+     "quelle": "Trinksystem kompatibel"
+    },
+    {
+     "name": "Rückensystem",
+     "wert": "belüfteter Netzrücken",
+     "quelle": "belüfteter netzrücken"
+    },
+    {
+     "name": "Rückenlänge",
+     "wert": "42 bis 52 cm, verstellbar",
+     "quelle": "42-52cm"
+    }
+   ]
+  },
+  "offene_fragen": [
+   "Gilt das Gewicht von 1,12 kg für alle drei Farbvarianten, auch für Blau, wo keine Angabe vorliegt?",
+   "Gelten Material (210D Nylon Ripstop, PU-beschichtet), abnehmbarer Hüftgurt, Trinksystem-Kompatibilität und belüfteter Netzrücken auch für die Variante Blau?",
+   "Gilt die verstellbare Rückenlänge von 42 bis 52 cm für alle Farben, oder nur für Blau?",
+   "Befindet sich die Regenhülle bei allen Varianten im Bodenfach, oder nur bei Blau?",
+   "Welche Maße (Höhe, Breite, Tiefe) hat der Rucksack?",
+   "Ist die UVP von 89,90 Euro brutto für alle drei Farben verbindlich, und wie ist der Status Neu bei Blau zu verstehen?"
+  ],
+  "seite": {
+   "hauptkeyword": "Tagesrucksack 30 Liter",
+   "h1": "Kammlinie Trail 30: Tagesrucksack 30 Liter",
+   "unterzeile": "Der leichte Wanderrucksack mit Regenhülle, verstellbarem Rücken und Trinksystem-Vorbereitung.",
+   "vorteile": [
+    "30 Liter Volumen bei nur 1,12 kg",
+    "Regenhülle im Lieferumfang",
+    "Hüftgurt abnehmbar",
+    "Mit Trinksystem kompatibel"
+   ],
+   "einleitung": "Der Kammlinie Trail 30 ist ein Tagesrucksack mit 30 Liter Volumen für Wanderungen. Er wiegt 1,12 kg und besteht aus 210D Nylon Ripstop mit PU-Beschichtung. Eine Regenhülle gehört zum Lieferumfang.",
+   "abschnitte": [
+    {
+     "h2": "Wie viel Platz bietet der Kammlinie Trail 30?",
+     "text": "Der Rucksack fasst 30 Liter und ist damit auf Tagestouren ausgelegt. Bei einem Gewicht von 1,12 kg bleibt die Eigenlast gering. So haben Sie mehr Spielraum für Verpflegung, Wechselkleidung und Ausrüstung."
+    },
+    {
+     "h2": "Wie komfortabel ist das Tragesystem?",
+     "text": "Der Rücken ist als belüfteter Netzrücken ausgeführt, damit zwischen Rucksack und Rücken Luft zirkulieren kann. Den Hüftgurt können Sie abnehmen, wenn Sie ihn nicht benötigen. Für ein Trinksystem ist der Rucksack vorbereitet."
+    },
+    {
+     "h2": "Wie gut schützt der Rucksack bei Regen?",
+     "text": "Das Gewebe aus 210D Nylon Ripstop ist PU-beschichtet. Zusätzlich liegt dem Rucksack eine Regenhülle bei, die Sie bei Nässe überziehen können."
+    }
+   ],
+   "faq": [
+    {
+     "frage": "Wie viel Liter fasst der Kammlinie Trail 30?",
+     "antwort": "Der Kammlinie Trail 30 Rucksack hat ein Volumen von 30 Litern und ist als leichter Tagesrucksack für Wanderungen gedacht."
+    },
+    {
+     "frage": "Wie schwer ist der Kammlinie Trail 30?",
+     "antwort": "Der Kammlinie Trail 30 Rucksack wiegt 1,12 kg."
+    },
+    {
+     "frage": "Ist beim Kammlinie Trail 30 eine Regenhülle dabei?",
+     "antwort": "Ja, zum Kammlinie Trail 30 Rucksack gehört eine Regenhülle."
+    },
+    {
+     "frage": "Kann ich am Kammlinie Trail 30 ein Trinksystem verwenden?",
+     "antwort": "Ja, der Kammlinie Trail 30 Rucksack ist mit Trinksystemen kompatibel. Den Hüftgurt können Sie bei Bedarf abnehmen."
+    }
+   ],
+   "meta_titel": "Tagesrucksack 30 Liter: Kammlinie Trail 30",
+   "meta_beschreibung": "Tagesrucksack 30 Liter von Kammlinie: nur 1,12 kg leicht, mit Regenhülle, abnehmbarem Hüftgurt und Trinksystem-Kompatibilität. In drei Farben.",
+   "slug": "kammlinie-trail-30-tagesrucksack-30-liter",
+   "bild_alt": "Kammlinie Trail 30 Tagesrucksack mit 30 Litern Volumen in der Farbe Schwarz."
+  }
+ },
+ "ms": 13944,
+ "modell": "claude-sonnet-5-5",
+ "erzeugt": "2026-12-03T16:05:02.505Z"
+}

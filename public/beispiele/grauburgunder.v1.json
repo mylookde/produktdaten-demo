@@ -1,0 +1,135 @@
+{
+ "daten": {
+  "produkt": {
+   "name": "Grauburgunder QbA trocken 2024",
+   "marke": "Weingut Hofmeister",
+   "kategorie": "Weißwein",
+   "variantenachse": "Füllmenge",
+   "varianten": [
+    {
+     "wert": "0,75 l",
+     "sku": "HM-GB24-075",
+     "ean": "2006381000750",
+     "preis": 11.9
+    },
+    {
+     "wert": "1,5 l Magnum",
+     "sku": "HM-GB24-150",
+     "ean": "2006381001504",
+     "preis": 26.5
+    }
+   ],
+   "merkmale": [
+    {
+     "name": "Rebsorte",
+     "wert": "Grauburgunder (Pinot Gris)",
+     "quelle": "Rebsorte: Pinot Gris (Grauburgunder)"
+    },
+    {
+     "name": "Anbaugebiet",
+     "wert": "Pfalz",
+     "quelle": "Anbaugebiet: Pfalz"
+    },
+    {
+     "name": "Alkoholgehalt",
+     "wert": "13,0 % vol",
+     "quelle": "Alc. 13,0 % vol"
+    },
+    {
+     "name": "Restzucker",
+     "wert": "5,8 g/l",
+     "quelle": "RZ 5,8 g/l"
+    },
+    {
+     "name": "Säure",
+     "wert": "6,1 g/l",
+     "quelle": "Säure 6,1 g/l"
+    },
+    {
+     "name": "Ausbau",
+     "wert": "Edelstahltank, 4 Monate auf der Feinhefe",
+     "quelle": "Ausbau: Edelstahltank, 4 Monate auf der"
+    },
+    {
+     "name": "Trinktemperatur",
+     "wert": "8 bis 10 °C",
+     "quelle": "Trinktemp. 8-10°C"
+    },
+    {
+     "name": "Verschluss",
+     "wert": "Schraubverschluss",
+     "quelle": "Verschluss: Schraubverschluss"
+    },
+    {
+     "name": "Trinkreife",
+     "wert": "jetzt bis ca. 2027",
+     "quelle": "Trinkreife: jetzt bis ca. 2027"
+    },
+    {
+     "name": "Allergene",
+     "wert": "enthält Sulfite",
+     "quelle": "Allergene: enthält Sulfite"
+    }
+   ]
+  },
+  "offene_fragen": [
+   "Gilt der Schraubverschluss auch für die 1,5-l-Magnumflasche, oder wird dort ein anderer Verschluss verwendet?",
+   "Sind Alkoholgehalt, Restzucker und Säure bei der 0,75-l- und der 1,5-l-Flasche identisch?",
+   "Wie lauten die Verkostungsnotizen auf Deutsch (liegen nur auf Englisch vor), und dürfen sie wörtlich übernommen werden?",
+   "Welche Aussage zur Bio-Umstellung darf auf der Produktseite stehen, da der Jahrgang 2024 noch nicht zertifiziert ist?",
+   "Gibt es ein Bild der Flasche und des Etiketts für beide Füllmengen, und sind Kartongrößen oder Mindestabnahmen relevant?",
+   "Welche Zutaten und Nährwertangaben (Brennwert) sind für die Kennzeichnung auf der Produktseite vorgesehen?"
+  ],
+  "seite": {
+   "hauptkeyword": "Grauburgunder trocken Pfalz",
+   "h1": "Grauburgunder trocken aus der Pfalz, Weingut Hofmeister 2024",
+   "unterzeile": "Ein trockener Weißwein aus der Pfalz mit Noten von Birne und gelbem Apfel, auf der Feinhefe ausgebaut.",
+   "vorteile": [
+    "Trocken ausgebaut, 5,8 g/l Restzucker",
+    "Vier Monate auf der Feinhefe",
+    "Gutsabfüllung aus der Pfalz",
+    "Erhältlich als 0,75 l und 1,5 l Magnum"
+   ],
+   "einleitung": "Dieser Grauburgunder trocken aus der Pfalz stammt vom Weingut Hofmeister und ist ein Weißwein des Jahrgangs 2024. Er wurde im Edelstahltank ausgebaut und lag vier Monate auf der Feinhefe. Das Weingut füllt ihn selbst ab.",
+   "abschnitte": [
+    {
+     "h2": "Wie schmeckt der Grauburgunder von Hofmeister?",
+     "text": "Im Glas zeigen sich Aromen von Birne und gelbem Apfel, dazu ein Hauch von Haselnuss. Der Wein wirkt cremig und saftig und hat einen langen Abgang. Mit 5,8 g/l Restzucker und 6,1 g/l Säure ist er trocken ausgebaut."
+    },
+    {
+     "h2": "Zu welchen Speisen passt dieser Weißwein?",
+     "text": "Der Grauburgunder passt zu Spargel, Fisch und hellem Geflügel. Auch Pasta mit Rahmsauce ist eine gute Begleitung. Am besten servieren Sie ihn bei 8 bis 10 °C."
+    },
+    {
+     "h2": "Wie lange ist der Jahrgang 2024 trinkreif?",
+     "text": "Der Wein ist jetzt trinkreif und kann bis etwa 2027 genossen werden. Er hat 13,0 % vol Alkohol und wird mit Schraubverschluss geliefert. Er enthält Sulfite."
+    }
+   ],
+   "faq": [
+    {
+     "frage": "Wie viel Alkohol hat der Grauburgunder QbA trocken von Weingut Hofmeister?",
+     "antwort": "Der Grauburgunder QbA trocken 2024 vom Weingut Hofmeister hat einen Alkoholgehalt von 13,0 % vol."
+    },
+    {
+     "frage": "Bei welcher Temperatur sollte man den Grauburgunder von Weingut Hofmeister trinken?",
+     "antwort": "Der Grauburgunder QbA trocken 2024 von Weingut Hofmeister schmeckt am besten bei einer Trinktemperatur von 8 bis 10 °C."
+    },
+    {
+     "frage": "In welchen Flaschengrößen gibt es den Grauburgunder von Weingut Hofmeister?",
+     "antwort": "Den Grauburgunder QbA trocken 2024 von Weingut Hofmeister gibt es in der 0,75-l-Flasche und als 1,5-l-Magnum."
+    },
+    {
+     "frage": "Wie lange kann man den Grauburgunder Jahrgang 2024 von Weingut Hofmeister lagern?",
+     "antwort": "Der Grauburgunder QbA trocken 2024 von Weingut Hofmeister ist jetzt trinkreif und kann bis etwa 2027 getrunken werden."
+    }
+   ],
+   "meta_titel": "Grauburgunder trocken Pfalz 2024 | Weingut Hofmeister",
+   "meta_beschreibung": "Grauburgunder trocken aus der Pfalz von Weingut Hofmeister, Jahrgang 2024: Noten von Birne und Apfel, auf der Feinhefe ausgebaut. Als 0,75 l und Magnum.",
+   "slug": "grauburgunder-trocken-pfalz-weingut-hofmeister-2024",
+   "bild_alt": "Flasche Grauburgunder QbA trocken 2024 vom Weingut Hofmeister aus der Pfalz"
+  }
+ },
+ "ms": 15198,
+ "modell": "claude-sonnet-5-5",
+ "erzeugt": "2026-12-03T16:05:35.022Z"
+}

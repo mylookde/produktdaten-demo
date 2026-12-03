@@ -1,0 +1,4 @@
+Art.-Nr.;Bezeichnung;Farbe;EAN;VK brutto;Gewicht;Volumen;Material;Beschreibung;Rückenlänge
+KL-TR30-01;KAMMLINIE TRAIL 30 RUCKSACK SCHWARZ;schwarz;2004173000018;89,90 €;1,12kg;30L;210D Nylon Ripstop, PU beschichtet;"<p>Leichter Tagesrucksack f&uuml;r Wanderungen.&nbsp;Mit Regenh&uuml;lle!!</p><ul><li>H&uuml;ftgurt abnehmbar<li>Trinksystem kompatibel</ul>";
+KL-TR30-02;Kammlinie Trail30 - olive;OLIV;2004173000025;89.9;1120 g;30 Liter;Nylon 210D ripstop PU-coated;leichter tagesrucksack, regenhülle inkl., hüftgurt abnehmbar, trinksystem kompatibel, belüfteter netzrücken;
+KL-TR30-03;trail 30 kammlinie blau NEU;Blue;2004173000036;89,90;;30;;Leichter Rucksack. Regenhülle im Bodenfach. Rückenlänge verstellbar;42-52cm
