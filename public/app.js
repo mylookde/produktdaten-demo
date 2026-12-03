@@ -1,4 +1,4 @@
-import { pruefe, jsonLd } from './pruefung.js';
+import { pruefe, jsonLd, grundpreis, dekodiere } from './pruefung.js';
 
 // ---------- Helfer ----------
 const $ = (s, el = document) => el.querySelector(s);
@@ -15,7 +15,31 @@ const EIGENE_ZURUFE = [
   { von: 'Mobile', text: 'Alles kürzer, fürs Handy' },
 ];
 
-const S = { reiter: [], aktiv: null, sitzungen: {}, uhr: null };
+const S = { reiter: [], aktiv: null, sitzungen: {}, uhr: null, probiert: false, stufe: 'genau' };
+const STUFEN = { genau: 'Sonnet 5.5', schnell: 'Haiku 5.5' };
+
+// Wortgenauer Vergleich zweier Texte (längste gemeinsame Teilfolge über Wörter)
+function vergleich(alt, neu) {
+  const a = String(alt ?? '').split(/(\s+)/).filter(Boolean);
+  const b = String(neu ?? '').split(/(\s+)/).filter(Boolean);
+  const n = a.length, m = b.length;
+  const t = Array.from({ length: n + 1 }, () => new Uint16Array(m + 1));
+  for (let i = n - 1; i >= 0; i--) for (let j = m - 1; j >= 0; j--) t[i][j] = a[i] === b[j] ? t[i + 1][j + 1] + 1 : Math.max(t[i + 1][j], t[i][j + 1]);
+  let i = 0, j = 0, out = '';
+  const del = [], ins = [];
+  const flush = () => {
+    if (del.join('').trim()) out += `<del>${esc(del.join(''))}</del>`; else out += esc(del.join(''));
+    if (ins.join('').trim()) out += `<ins>${esc(ins.join(''))}</ins>`; else out += esc(ins.join(''));
+    del.length = 0; ins.length = 0;
+  };
+  while (i < n || j < m) {
+    if (i < n && j < m && a[i] === b[j]) { flush(); out += esc(a[i]); i++; j++; }
+    else if (j < m && (i >= n || t[i][j + 1] >= t[i + 1][j])) ins.push(b[j++]);
+    else del.push(a[i++]);
+  }
+  flush();
+  return out;
+}
 
 async function post(url, daten) {
   const res = await fetch(url, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(daten) });
@@ -46,7 +70,7 @@ async function start() {
       fetch(`beispiele/${b.id}.v1.json`).then((r) => (r.ok ? r.json() : null)).catch(() => null),
     ]);
     const s = (S.sitzungen[b.id] = neueSitzung({ ...b, rohdaten }));
-    if (v1) neueVersion(s, { stand: v1.daten, ms: v1.ms, von: 'Aufbereitung', wunsch: 'Erste Fassung aus den Rohdaten', zusammenfassung: `Vorab erzeugt mit ${v1.modell}, gleicher Ablauf wie live`, vorab: true });
+    if (v1) neueVersion(s, { stand: v1.daten, ms: v1.ms, von: 'Aufbereitung', wunsch: 'Erste Fassung aus den Rohdaten', zusammenfassung: `Vorab erzeugt mit ${v1.modell}, gleicher Ablauf wie live`, vorab: true, korrektur: v1.korrektur || null });
   }));
   S.sitzungen.eigene = neueSitzung({ id: 'eigene', titel: 'Eigene Daten testen', quelle: 'Rohdaten einfügen', bild: 'paket', zurufe: EIGENE_ZURUFE, rohdaten: '' });
   S.reiter = [...liste.map((b) => b.id), 'eigene'];
@@ -140,12 +164,14 @@ function zeichneBuehne() {
   if (!v) { el.innerHTML = s.id === 'eigene' ? eigeneFormular(s) : '<p class="laden">Für dieses Beispiel liegt noch keine Fassung vor.</p>'; return; }
   const letzte = s.versionen.length - 1;
   el.innerHTML = `
+    ${S.probiert ? '' : `<ol class="anleitung"><li><b>Vorher</b> zeigt die Rohdaten, wie sie vom Lieferanten kommen.</li><li><b>Einen Zuruf aus der Runde anklicken</b> oder etwas eintippen. Ein paar Sekunden später ist die Seite geändert.</li><li><b>Prüfung ohne KI</b> zeigt, ob alles noch durch die Rohdaten belegt ist.</li></ol>`}
     <div class="leiste">
       <div class="schalter" role="tablist">
         <button type="button" data-ansicht="vorher" class="${s.ansicht === 'vorher' ? 'an' : ''}">Vorher</button>
         <button type="button" data-ansicht="nachher" class="${s.ansicht === 'nachher' ? 'an' : ''}">Nachher</button>
       </div>
       ${s.id === 'eigene' && !s.laeuft ? '<button type="button" class="knopf" data-andere>Andere Daten einfügen</button>' : ''}
+      ${s.ansicht === 'nachher' && v.basis !== undefined && v.geaendert.length ? `<button type="button" class="knopf${s.vergleich ? ' voll' : ''}" data-vergleich>${s.vergleich ? 'Vergleich ausblenden' : `Wortgenau mit Version ${s.versionen[v.basis].nr} vergleichen`}</button>` : ''}
       <span class="leiste-info">${s.ansicht === 'vorher' ? 'Rohdaten, wie sie vom Lieferanten kommen' : `<b>Version ${v.nr}</b> von ${s.versionen.length}${v.ms && !v.vorab ? ` · in ${sek(v.ms)}` : ''}${v.geaendert.length && !v.vorab ? ` · geändert: ${v.geaendert.map((f) => FELDNAMEN[f]).join(', ')}` : ''}`}</span>
       <a class="knopf voll nur-mobil" href="#werkstatt">Live ändern</a>
     </div>
@@ -187,36 +213,40 @@ function nachher(s, v) {
   const vari = vs[s.variante] || vs[0] || {};
   const farbig = s.bild === 'rucksack';
   const frisch = new Set(v.neueFragen);
+  const alt = s.vergleich && v.basis !== undefined ? s.versionen[v.basis].stand.seite : null;
+  const tx = (feld, wert, altWert) => (alt && g.has(feld) ? vergleich(altWert, wert) : esc(wert));
+  const gp = grundpreis(vari);
+  const altListe = (feld) => (alt ? alt[feld] || [] : []);
   return `
   <article class="pdp">
     <div class="pdp-kopf">
       <figure class="pdp-bild${m('bild_alt')}"><div class="flaeche">${bild(s.bild, vari.wert)}</div><figcaption>Alt-Text: ${esc(t.bild_alt)}</figcaption></figure>
       <div>
         <p class="pdp-marke">${[p.marke, p.kategorie].filter(Boolean).map(esc).join(' · ')}</p>
-        <h1 class="pdp-h1${m('h1')}">${esc(t.h1)}</h1>
-        <p class="pdp-unterzeile${m('unterzeile')}">${esc(t.unterzeile)}</p>
-        <p class="pdp-preis">${euro(vari.preis)}</p><p class="pdp-steuer">inkl. MwSt.</p>
+        <h1 class="pdp-h1${m('h1')}">${tx('h1', t.h1, alt?.h1)}</h1>
+        <p class="pdp-unterzeile${m('unterzeile')}">${tx('unterzeile', t.unterzeile, alt?.unterzeile)}</p>
+        <p class="pdp-preis">${euro(vari.preis)}</p><p class="pdp-steuer">inkl. MwSt., zzgl. Versand${gp ? ` · Grundpreis ${euro(gp.preis)} / ${gp.je}` : ''}</p>
         ${vs.length > 1 ? `<div class="pdp-varianten"><p>${esc(p.variantenachse)}: <b>${esc(vari.wert)}</b></p><div>${vs.map((x, i) => `<button type="button" class="var${i === s.variante ? ' an' : ''}" data-variante="${i}">${farbig ? `<i style="background:${farbe(x.wert)}"></i>` : ''}${esc(x.wert)}</button>`).join('')}</div></div>` : ''}
-        <ul class="pdp-vorteile${m('vorteile')}">${(t.vorteile || []).map((x) => `<li>${esc(x)}</li>`).join('')}</ul>
+        <ul class="pdp-vorteile${m('vorteile')}">${(t.vorteile || []).map((x, i) => `<li>${tx('vorteile', x, altListe('vorteile')[i] ?? '')}</li>`).join('')}${alt && g.has('vorteile') ? altListe('vorteile').slice((t.vorteile || []).length).map((x) => `<li><del>${esc(x)}</del></li>`).join('') : ''}</ul>
         <button type="button" class="pdp-warenkorb" tabindex="-1" aria-disabled="true">In den Warenkorb</button>
         <p class="pdp-sku">Art.-Nr. ${esc(vari.sku)}${vari.ean ? ` · EAN ${esc(vari.ean)}` : ''}</p>
       </div>
     </div>
     <div class="pdp-inhalt">
-      <p class="pdp-einleitung${m('einleitung')}">${esc(t.einleitung)}</p>
-      <div class="pdp-abschnitte${m('abschnitte')}">${(t.abschnitte || []).map((a) => `<h2>${esc(a.h2)}</h2><p>${esc(a.text)}</p>`).join('')}</div>
+      <p class="pdp-einleitung${m('einleitung')}">${tx('einleitung', t.einleitung, alt?.einleitung)}</p>
+      <div class="pdp-abschnitte${m('abschnitte')}">${(t.abschnitte || []).map((a, i) => `<h2>${tx('abschnitte', a.h2, altListe('abschnitte')[i]?.h2 ?? '')}</h2><p>${tx('abschnitte', a.text, altListe('abschnitte')[i]?.text ?? '')}</p>`).join('')}</div>
       <div class="merkmale-kopf"><h2>Technische Daten</h2><button type="button" data-fundstellen>${s.fundstellen ? 'Fundstellen ausblenden' : 'Fundstellen in den Rohdaten zeigen'}</button></div>
-      <table class="pdp-merkmale">${(p.merkmale || []).map((x) => `<tr><th>${esc(x.name)}</th><td>${esc(x.wert)}${s.fundstellen ? `<span class="fund">„${esc(x.quelle)}“</span>` : ''}</td></tr>`).join('')}</table>
-      <div class="pdp-faq${m('faq')}"><h2>Häufige Fragen</h2>${(t.faq || []).map((f) => `<details><summary>${esc(f.frage)}</summary><p>${esc(f.antwort)}</p></details>`).join('')}</div>
+      <table class="pdp-merkmale">${(p.merkmale || []).map((x) => `<tr><th>${esc(x.name)}</th><td>${esc(x.wert)}${s.fundstellen ? `<span class="fund">„${esc(dekodiere(x.quelle))}“</span>` : ''}</td></tr>`).join('')}</table>
+      <div class="pdp-faq${m('faq')}"><h2>Häufige Fragen</h2>${(t.faq || []).map((f, i) => `<details${alt && g.has('faq') ? ' open' : ''}><summary>${tx('faq', f.frage, altListe('faq')[i]?.frage ?? '')}</summary><p>${tx('faq', f.antwort, altListe('faq')[i]?.antwort ?? '')}</p></details>`).join('')}</div>
     </div>
   </article>
 
   <section class="karte">
-    <div class="karte-kopf"><h2>So erscheint die Seite bei Google</h2><span class="kw${m('hauptkeyword')}">Keyword: ${esc(t.hauptkeyword)}</span></div>
+    <div class="karte-kopf"><h2>So erscheint die Seite bei Google</h2><span class="kw${m('hauptkeyword')}">Keyword: ${tx('hauptkeyword', t.hauptkeyword, alt?.hauptkeyword)}</span></div>
     <div class="serp${m('meta_titel', 'meta_beschreibung', 'slug')}">
-      <div class="serp-site"><span class="serp-icon">B</span><div><b>Beispielshop</b><span>https://www.beispielshop.de › ${esc(t.slug)}</span></div></div>
-      <p class="serp-titel">${esc(t.meta_titel)}</p>
-      <p class="serp-text">${esc(t.meta_beschreibung)}</p>
+      <div class="serp-site"><span class="serp-icon">B</span><div><b>Beispielshop</b><span>https://www.beispielshop.de › ${tx('slug', t.slug, alt?.slug)}</span></div></div>
+      <p class="serp-titel">${tx('meta_titel', t.meta_titel, alt?.meta_titel)}</p>
+      <p class="serp-text">${tx('meta_beschreibung', t.meta_beschreibung, alt?.meta_beschreibung)}</p>
     </div>
     <details class="jsonld"><summary>Strukturierte Daten (JSON-LD) für Google und KI-Suchen</summary><pre>${esc(JSON.stringify(jsonLd(v.stand), null, 2))}</pre></details>
   </section>
@@ -244,7 +274,12 @@ function zeichneWerkstatt() {
         <textarea id="wunsch" rows="2" maxlength="300" placeholder="Was soll anders sein?" ${laeuft ? 'disabled' : ''}></textarea>
         <button type="submit" class="knopf voll" ${laeuft ? 'disabled' : ''}>Ändern</button>
       </form>
-      <div class="zurufe">${(s.zurufe || []).map((z, i) => `<button type="button" class="zuruf${z.von === 'Zum Kaputtmachen' ? ' kaputt' : ''}" data-zuruf="${i}" ${laeuft ? 'disabled' : ''}><span>${esc(z.von)}</span>${esc(z.text)}</button>`).join('')}</div>
+      <div class="stufen" role="radiogroup" aria-label="Modell für Änderungen">
+        <span>Modell</span>
+        <button type="button" data-stufe="genau" class="${S.stufe === 'genau' ? 'an' : ''}" ${laeuft ? 'disabled' : ''}><b>Genau</b> Sonnet 5.5 · ca. 6 s · 2 Cent</button>
+        <button type="button" data-stufe="schnell" class="${S.stufe === 'schnell' ? 'an' : ''}" ${laeuft ? 'disabled' : ''}><b>Schnell</b> Haiku 5.5 · ca. 3 s · 0,1 Cent</button>
+      </div>
+      <div class="zurufe${S.probiert ? '' : ' lockt'}">${(s.zurufe || []).map((z, i) => `<button type="button" class="zuruf${z.von === 'Zum Kaputtmachen' ? ' kaputt' : ''}" data-zuruf="${i}" ${laeuft ? 'disabled' : ''}><span>${esc(z.von)}</span>${esc(z.text)}</button>`).join('')}</div>
       ${statusHtml(s)}
     </section>
 
@@ -252,8 +287,8 @@ function zeichneWerkstatt() {
       <div class="karte-kopf"><h2>Versionen</h2><span>${aenderungen.length ? `${aenderungen.length} ${aenderungen.length === 1 ? 'Änderung' : 'Änderungen'}, im Schnitt ${sek(schnitt)}` : 'noch keine Änderung'}</span></div>
       <ol class="vliste">${s.versionen.map((x, i) => `<li class="${i === s.sicht ? 'an' : ''}"><button type="button" data-sicht="${i}">
         <span class="vnr">v${x.nr}</span>
-        <span class="vtext"><b>${esc(x.von)}:</b> ${esc(x.wunsch)}${x.zusammenfassung ? `<small>${esc(x.zusammenfassung)}</small>` : ''}${x.hinweis ? `<small class="vhinweis">${esc(x.hinweis)}</small>` : ''}</span>
-        <span class="vzeit${x.vorab || !x.ms ? ' vorab' : ''}">${x.ms ? sek(x.ms) : ''}${pruefMarke(x)}</span></button></li>`).reverse().join('')}</ol>
+        <span class="vtext"><b>${esc(x.von)}:</b> ${esc(x.wunsch)}${x.zusammenfassung ? `<small>${esc(x.zusammenfassung)}</small>` : ''}${x.hinweis ? `<small class="vhinweis">${esc(x.hinweis)}</small>` : ''}${x.korrektur ? `<small class="vkorr">${korrText(x.korrektur, true)}</small>` : ''}</span>
+        <span class="vzeit${x.vorab || !x.ms ? ' vorab' : ''}">${x.ms ? sek(x.ms) : ''}${x.modell && x.ms ? `<small>${esc(x.modell)}</small>` : ''}${pruefMarke(x)}</span></button></li>`).reverse().join('')}</ol>
       <button type="button" class="knopf neu-aufbereiten" data-neu ${laeuft ? 'disabled' : ''}>Aus den Rohdaten neu aufbereiten</button>
     </section>
 
@@ -262,6 +297,14 @@ function zeichneWerkstatt() {
       <p class="klein">Fester Code prüft jede Version gegen die Rohdaten.</p>
       <ul class="pliste">${v.pruefung.map((x) => `<li class="${x.status}"><span class="icon">${x.status === 'ok' ? '✓' : '!'}</span><span>${esc(x.titel)}${x.details.map((d) => `<small>${esc(d)}</small>`).join('')}</span></li>`).join('')}</ul>
     </section>`;
+}
+
+// Was die Gegenprüfung nachgebessert hat: Stilregeln per Code, der Rest per Claude
+function korrText(k, lang = false) {
+  const teile = [];
+  if (k.stil) teile.push(`Code hat ${k.stil.anzahl} ${k.stil.anzahl === 1 ? 'Stelle' : 'Stellen'} nach Stilregeln korrigiert (${k.stil.regeln.join(', ')})`);
+  if (k.punkte.length) teile.push(`Claude hat ${k.punkte.length === 1 ? 'einen Prüfbefund' : `${k.punkte.length} Prüfbefunde`} in ${sek(k.ms)} nachgebessert${lang ? `: ${k.punkte.map((p) => p.replace(/ \(steht in: [^)]*\)/, '')).join('; ')}` : ''}${k.behoben ? '' : ', nicht alles ist behoben'}`);
+  return esc(teile.join('. ') + '.');
 }
 
 // Kurzfassung der festen Prüfung, zum Beispiel "Prüfung 9/10" in Gelb
@@ -277,7 +320,8 @@ function statusHtml(s) {
   if (!s.status) return '<p class="status" id="status"></p>';
   if (s.status.art === 'fehler') return `<p class="status fehler" id="status">${esc(s.status.text)}</p>`;
   if (s.status.hinweis) return `<div class="status abgelehnt" id="status"><b>${esc(s.status.text)} · nicht umgesetzt · ${pruefMarke(s.versionen[s.sicht])}</b><span>${esc(s.status.hinweis)}</span>${s.status.fragen ? `<a href="#fragen">Frage an den Lieferanten notiert</a>` : ''}</div>`;
-  return `<p class="status ok" id="status"><span><b>✓ ${esc(s.status.text)}</b>${s.status.zusatz ? ` · ${esc(s.status.zusatz)}` : ''} · ${pruefMarke(s.versionen[s.sicht])}</span></p>`;
+  const k = s.status.korrektur;
+  return `<p class="status ok" id="status"><span><b>✓ ${esc(s.status.text)}</b>${s.status.zusatz ? ` · ${esc(s.status.zusatz)}` : ''} · ${pruefMarke(s.versionen[s.sicht])}${k ? `<small class="korr">${korrText(k)}</small>` : ''}</span></p>`;
 }
 
 // ---------- Laufende Uhr ----------
@@ -298,12 +342,15 @@ function stoppeUhr(s) {
 
 // ---------- Aktionen ----------
 async function aendere(s, wunsch, von) {
-  const basis = s.versionen[s.sicht];
+  const basisIndex = s.sicht;
+  const basis = s.versionen[basisIndex];
   if (!basis || s.laeuft) return;
-  starteUhr(s, 'Claude ändert die Seite …');
+  S.probiert = true;
+  starteUhr(s, `Claude ändert die Seite (${STUFEN[S.stufe]}) …`);
   zeichneWerkstatt();
   try {
-    const r = await post('api/aendern', { rohdaten: s.rohdaten, stand: { produkt: basis.stand.produkt, seite: basis.stand.seite }, wunsch, von });
+    const stufe = S.stufe;
+    const r = await post('api/aendern', { rohdaten: s.rohdaten, stand: { produkt: basis.stand.produkt, seite: basis.stand.seite }, wunsch, von, stufe });
     const ms = stoppeUhr(s);
     const seite = { ...basis.stand.seite };
     const geaendert = [];
@@ -313,8 +360,10 @@ async function aendere(s, wunsch, von) {
     }
     const alt = basis.stand.offene_fragen || [];
     const neueFragen = (r.daten.offene_fragen_neu || []).filter((f) => !alt.includes(f));
-    neueVersion(s, { stand: { produkt: basis.stand.produkt, seite, offene_fragen: [...alt, ...neueFragen] }, ms, von, wunsch, geaendert, neueFragen, zusammenfassung: r.daten.zusammenfassung, hinweis: r.daten.hinweis });
-    s.status = { art: 'ok', text: `Version ${s.versionen.length} in ${sek(ms)}`, zusatz: geaendert.length ? `${geaendert.length} ${geaendert.length === 1 ? 'Stelle' : 'Stellen'} geändert` : 'nichts geändert', hinweis: r.daten.hinweis, fragen: neueFragen.length };
+    // Die Zusammenfassung kommt vom Modell. Hat es nichts geändert, zählt, was der Code sieht.
+    const zusammenfassung = geaendert.length || r.daten.hinweis ? r.daten.zusammenfassung : 'Claude hat nichts geändert.';
+    neueVersion(s, { stand: { produkt: basis.stand.produkt, seite, offene_fragen: [...alt, ...neueFragen] }, ms, von, wunsch, geaendert, neueFragen, zusammenfassung, hinweis: r.daten.hinweis, korrektur: r.korrektur, basis: basisIndex, modell: STUFEN[stufe] });
+    s.status = { art: 'ok', text: `Version ${s.versionen.length} in ${sek(ms)}`, zusatz: geaendert.length ? `${geaendert.length} ${geaendert.length === 1 ? 'Stelle' : 'Stellen'} geändert` : 'nichts geändert', hinweis: r.daten.hinweis, fragen: neueFragen.length, korrektur: r.korrektur };
     s.ansicht = 'nachher';
     s.blitz = true;
     zeichne();
@@ -338,8 +387,8 @@ async function bereiteAuf(s, keyword = '') {
   try {
     const r = await post('api/aufbereiten', { rohdaten: s.rohdaten, keyword });
     const ms = stoppeUhr(s);
-    neueVersion(s, { stand: r.daten, ms, von: 'Aufbereitung', wunsch: erste ? 'Erste Fassung aus den Rohdaten' : 'Neu aus den Rohdaten aufbereitet', zusammenfassung: `live mit ${r.modell}`, geaendert: erste ? [] : FELDER.slice() });
-    s.status = { art: 'ok', text: `Version ${s.versionen.length} in ${sek(ms)}`, zusatz: erste ? 'erste Fassung' : 'komplett neu aufbereitet' };
+    neueVersion(s, { stand: r.daten, ms, modell: 'Sonnet 5.5', ...(erste ? {} : { basis: s.sicht }), von: 'Aufbereitung', wunsch: erste ? 'Erste Fassung aus den Rohdaten' : 'Neu aus den Rohdaten aufbereitet', zusammenfassung: `live mit ${r.modell}`, geaendert: erste ? [] : FELDER.slice(), korrektur: r.korrektur });
+    s.status = { art: 'ok', text: `Version ${s.versionen.length} in ${sek(ms)}`, zusatz: erste ? 'erste Fassung' : 'komplett neu aufbereitet', korrektur: r.korrektur };
     s.ansicht = 'nachher';
     s.variante = 0;
     s.blitz = !erste;
@@ -368,6 +417,8 @@ document.addEventListener('click', (e) => {
   if (b.dataset.sicht) { s.sicht = Number(b.dataset.sicht); s.ansicht = 'nachher'; s.variante = Math.min(s.variante, (s.versionen[s.sicht].stand.produkt.varianten || []).length - 1); zeichne(); return; }
   if (b.dataset.weiter) { weiterMit(s, Number(b.dataset.weiter)); return; }
   if ('andere' in b.dataset) { s.versionen = []; s.sicht = -1; s.status = null; s.ansicht = 'nachher'; s.variante = 0; zeichne(); return; }
+  if (b.dataset.stufe) { S.stufe = b.dataset.stufe; zeichneWerkstatt(); return; }
+  if ('vergleich' in b.dataset) { s.vergleich = !s.vergleich; zeichneBuehne(); return; }
   if ('fundstellen' in b.dataset) { s.fundstellen = !s.fundstellen; zeichneBuehne(); return; }
   if ('neu' in b.dataset) { bereiteAuf(s, s.versionen[s.sicht]?.stand.seite.hauptkeyword || ''); return; }
   if (b.dataset.zuruf) { const z = s.zurufe[Number(b.dataset.zuruf)]; aendere(s, z.text, z.von); }

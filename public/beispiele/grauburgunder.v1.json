@@ -1,7 +1,7 @@
 {
  "daten": {
   "produkt": {
-   "name": "Grauburgunder QbA trocken 2024",
+   "name": "Grauburgunder Qualitätswein trocken 2024",
    "marke": "Weingut Hofmeister",
    "kategorie": "Weißwein",
    "variantenachse": "Füllmenge",
@@ -31,6 +31,11 @@
      "quelle": "Anbaugebiet: Pfalz"
     },
     {
+     "name": "Jahrgang",
+     "wert": "2024",
+     "quelle": "Jg. 2024"
+    },
+    {
      "name": "Alkoholgehalt",
      "wert": "13,0 % vol",
      "quelle": "Alc. 13,0 % vol"
@@ -48,7 +53,7 @@
     {
      "name": "Ausbau",
      "wert": "Edelstahltank, 4 Monate auf der Feinhefe",
-     "quelle": "Ausbau: Edelstahltank, 4 Monate auf der"
+     "quelle": "Edelstahltank, 4 Monate auf der Feinhefe"
     },
     {
      "name": "Trinktemperatur",
@@ -69,67 +74,83 @@
      "name": "Allergene",
      "wert": "enthält Sulfite",
      "quelle": "Allergene: enthält Sulfite"
+    },
+    {
+     "name": "Abfüller",
+     "wert": "Gutsabfüllung Weingut Hofmeister",
+     "quelle": "Gutsabfüllung Weingut Hofmeister"
     }
    ]
   },
   "offene_fragen": [
-   "Gilt der Schraubverschluss auch für die 1,5-l-Magnumflasche, oder wird dort ein anderer Verschluss verwendet?",
-   "Sind Alkoholgehalt, Restzucker und Säure bei der 0,75-l- und der 1,5-l-Flasche identisch?",
-   "Wie lauten die Verkostungsnotizen auf Deutsch (liegen nur auf Englisch vor), und dürfen sie wörtlich übernommen werden?",
-   "Welche Aussage zur Bio-Umstellung darf auf der Produktseite stehen, da der Jahrgang 2024 noch nicht zertifiziert ist?",
-   "Gibt es ein Bild der Flasche und des Etiketts für beide Füllmengen, und sind Kartongrößen oder Mindestabnahmen relevant?",
-   "Welche Zutaten und Nährwertangaben (Brennwert) sind für die Kennzeichnung auf der Produktseite vorgesehen?"
+   "Wie lautet die vollständige Anschrift des Abfüllers (Straße, PLZ, Ort)? In den Daten steht nur 'Gutsabfüllung Weingut Hofmeister'.",
+   "Gelten Alkohol-, Restzucker- und Säurewerte identisch für die 0,75-l-Flasche und die 1,5-l-Magnum? Die Analysewerte stehen nur einmal in den Daten.",
+   "Hat auch die Magnum einen Schraubverschluss oder einen Korken?",
+   "Wie ist die Umstellung auf Bio rechtlich zu bezeichnen, und darf sie auf der Produktseite genannt werden? Laut Daten beginnt die Zertifizierung erst mit dem Jahrgang 2026.",
+   "Stehen Nährwerte (Brennwert) und die Zutatenliste zur Verfügung, die für die Online-Darstellung von Wein erforderlich sind?",
+   "Gibt es eine Mengenangabe zur Verpackungseinheit oder eine Mindestabnahme je Variante?"
   ],
   "seite": {
    "hauptkeyword": "Grauburgunder trocken Pfalz",
-   "h1": "Grauburgunder trocken aus der Pfalz, Weingut Hofmeister 2024",
-   "unterzeile": "Ein trockener Weißwein aus der Pfalz mit Noten von Birne und gelbem Apfel, auf der Feinhefe ausgebaut.",
+   "h1": "Grauburgunder trocken 2024 aus der Pfalz | Weingut Hofmeister",
+   "unterzeile": "Ein trockener Qualitätswein aus der Pfalz mit Aromen von Birne und gelbem Apfel, ausgebaut im Edelstahltank auf der Feinhefe.",
    "vorteile": [
-    "Trocken ausgebaut, 5,8 g/l Restzucker",
-    "Vier Monate auf der Feinhefe",
-    "Gutsabfüllung aus der Pfalz",
-    "Erhältlich als 0,75 l und 1,5 l Magnum"
+    "Trocken ausgebaut, Jahrgang 2024",
+    "Aromen von Birne, gelbem Apfel und Haselnuss",
+    "Vier Monate auf der Feinhefe gereift",
+    "Als 0,75-l-Flasche und als Magnum erhältlich"
    ],
-   "einleitung": "Dieser Grauburgunder trocken aus der Pfalz stammt vom Weingut Hofmeister und ist ein Weißwein des Jahrgangs 2024. Er wurde im Edelstahltank ausgebaut und lag vier Monate auf der Feinhefe. Das Weingut füllt ihn selbst ab.",
+   "einleitung": "Dieser Grauburgunder trocken aus der Pfalz stammt vom Weingut Hofmeister und ist ein Qualitätswein des Jahrgangs 2024. Er wurde im Edelstahltank ausgebaut und reifte vier Monate auf der Feinhefe. Im Glas zeigt er Birne, gelben Apfel und einen Hauch Haselnuss.",
    "abschnitte": [
     {
-     "h2": "Wie schmeckt der Grauburgunder von Hofmeister?",
-     "text": "Im Glas zeigen sich Aromen von Birne und gelbem Apfel, dazu ein Hauch von Haselnuss. Der Wein wirkt cremig und saftig und hat einen langen Abgang. Mit 5,8 g/l Restzucker und 6,1 g/l Säure ist er trocken ausgebaut."
+     "h2": "Wie schmeckt der Grauburgunder vom Weingut Hofmeister?",
+     "text": "Der Wein duftet nach Birne und gelbem Apfel, dazu kommt ein Hauch Haselnuss. Am Gaumen wirkt er cremig und saftig und hat einen langen Abgang. Mit 5,8 g/l Restzucker und 6,1 g/l Säure ist er trocken ausgebaut."
     },
     {
-     "h2": "Zu welchen Speisen passt dieser Weißwein?",
-     "text": "Der Grauburgunder passt zu Spargel, Fisch und hellem Geflügel. Auch Pasta mit Rahmsauce ist eine gute Begleitung. Am besten servieren Sie ihn bei 8 bis 10 °C."
+     "h2": "Zu welchen Speisen passt trockener Grauburgunder?",
+     "text": "Der Grauburgunder passt zu Spargel, Fisch und hellem Geflügel. Auch zu Pasta mit Rahmsauce lässt er sich gut kombinieren. Am besten servieren Sie ihn bei 8 bis 10 °C."
     },
     {
-     "h2": "Wie lange ist der Jahrgang 2024 trinkreif?",
-     "text": "Der Wein ist jetzt trinkreif und kann bis etwa 2027 genossen werden. Er hat 13,0 % vol Alkohol und wird mit Schraubverschluss geliefert. Er enthält Sulfite."
+     "h2": "Wie wird der Wein ausgebaut und wie lange hält er?",
+     "text": "Der Ausbau erfolgte im Edelstahltank mit vier Monaten Lagerung auf der Feinhefe. Die Flaschen sind mit einem Schraubverschluss versehen. Der Wein ist jetzt trinkreif und eignet sich zum Genuss bis etwa 2027."
     }
    ],
    "faq": [
     {
-     "frage": "Wie viel Alkohol hat der Grauburgunder QbA trocken von Weingut Hofmeister?",
-     "antwort": "Der Grauburgunder QbA trocken 2024 vom Weingut Hofmeister hat einen Alkoholgehalt von 13,0 % vol."
+     "frage": "Ist der Grauburgunder vom Weingut Hofmeister trocken?",
+     "antwort": "Ja, der Grauburgunder vom Weingut Hofmeister ist trocken ausgebaut. Er hat 5,8 g/l Restzucker und 6,1 g/l Säure bei 13,0 % vol Alkohol."
     },
     {
-     "frage": "Bei welcher Temperatur sollte man den Grauburgunder von Weingut Hofmeister trinken?",
-     "antwort": "Der Grauburgunder QbA trocken 2024 von Weingut Hofmeister schmeckt am besten bei einer Trinktemperatur von 8 bis 10 °C."
+     "frage": "Zu welchen Gerichten passt der Grauburgunder 2024?",
+     "antwort": "Der Grauburgunder 2024 vom Weingut Hofmeister passt zu Spargel, Fisch, hellem Geflügel und Pasta mit Rahmsauce."
     },
     {
-     "frage": "In welchen Flaschengrößen gibt es den Grauburgunder von Weingut Hofmeister?",
-     "antwort": "Den Grauburgunder QbA trocken 2024 von Weingut Hofmeister gibt es in der 0,75-l-Flasche und als 1,5-l-Magnum."
+     "frage": "Wie lange kann ich den Grauburgunder 2024 lagern?",
+     "antwort": "Der Grauburgunder 2024 vom Weingut Hofmeister ist jetzt trinkreif und kann bis etwa 2027 genossen werden."
     },
     {
-     "frage": "Wie lange kann man den Grauburgunder Jahrgang 2024 von Weingut Hofmeister lagern?",
-     "antwort": "Der Grauburgunder QbA trocken 2024 von Weingut Hofmeister ist jetzt trinkreif und kann bis etwa 2027 getrunken werden."
+     "frage": "In welchen Flaschengrößen gibt es den Grauburgunder?",
+     "antwort": "Den Grauburgunder vom Weingut Hofmeister gibt es als 0,75-l-Flasche und als 1,5-l-Magnum."
     }
    ],
    "meta_titel": "Grauburgunder trocken Pfalz 2024 | Weingut Hofmeister",
-   "meta_beschreibung": "Grauburgunder trocken aus der Pfalz von Weingut Hofmeister, Jahrgang 2024: Noten von Birne und Apfel, auf der Feinhefe ausgebaut. Als 0,75 l und Magnum.",
-   "slug": "grauburgunder-trocken-pfalz-weingut-hofmeister-2024",
-   "bild_alt": "Flasche Grauburgunder QbA trocken 2024 vom Weingut Hofmeister aus der Pfalz"
+   "meta_beschreibung": "Grauburgunder trocken aus der Pfalz: cremig, saftig, mit Birne und Haselnuss. Gutsabfüllung 2024, als Flasche und Magnum erhältlich.",
+   "slug": "grauburgunder-trocken-pfalz-2024-weingut-hofmeister",
+   "bild_alt": "Flasche Grauburgunder trocken 2024 vom Weingut Hofmeister aus der Pfalz"
   }
  },
- "ms": 15198,
+ "ms": 16425,
  "modell": "claude-sonnet-5-5",
- "erzeugt": "2026-12-03T16:05:35.022Z"
+ "korrektur": {
+  "punkte": [],
+  "ms": 0,
+  "behoben": true,
+  "stil": {
+   "anzahl": 6,
+   "regeln": [
+    "„von Weingut“ wird „vom Weingut“"
+   ]
+  }
+ },
+ "erzeugt": "2026-12-03T16:24:35.024Z"
 }

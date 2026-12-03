@@ -32,8 +32,8 @@
     <h2>So ist es gebaut</h2>
     <ol class="schritte">
       <li><b>Aufbereiten.</b> Claude Sonnet 5.5 liest die Rohdaten und liefert ein festes JSON-Format: ein Produkt mit Varianten, Merkmale mit Fundstelle, den Seiteninhalt und offene Fragen an den Lieferanten.</li>
-      <li><b>Prüfen.</b> Fester Code vergleicht jede Version mit den Rohdaten: Zahlen, Werbeaussagen, SKUs, EAN-Prüfziffern und die Längen für Google. Was nicht belegt ist, wird rot.</li>
-      <li><b>Ändern.</b> Ein Wunsch geht mit dem aktuellen Stand an Claude Haiku 5.5. Zurück kommen nur die geänderten Felder. Deshalb dauert eine Runde Sekunden und nicht Minuten.</li>
+      <li><b>Ändern.</b> Ein Wunsch geht mit dem aktuellen Stand an Claude, wahlweise Sonnet 5.5 (genauer) oder Haiku 5.5 (schneller und billiger). Zurück kommen nur die geänderten Felder. Deshalb dauert eine Runde Sekunden und nicht Minuten.</li>
+      <li><b>Prüfen und nachbessern.</b> Fester Code prüft jede Version gegen die Rohdaten: Zahlen mit Einheiten, Werbeaussagen, Ausschmückungen, Anrede, Stilregeln, SKUs, EAN-Prüfziffern und Längen für Google. Was eine Regel eindeutig lösen kann, korrigiert der Code selbst, den Rest schickt er mit genauem Befund an Claude zurück. Den Grundpreis je Liter rechnet der Code aus.</li>
     </ol>
     <p class="echt"><b>Im echten Projekt</b> kämen die Daten per API aus dem PIM, zum Beispiel Akeneo oder Pimcore, und gingen nach Freigabe durch die Redaktion dorthin zurück. Live geht nichts ohne Freigabe durch einen Menschen.</p>
   </div>
