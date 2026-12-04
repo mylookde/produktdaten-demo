@@ -2,6 +2,8 @@
 
 „Unsere Produktdaten sind ein Chaos.“ Dieser Prototyp zeigt, was man darauf am selben Nachmittag antworten kann: Aus unsauberen Lieferantendaten wird eine saubere Produktseite, die Google und KI-Suchen verstehen. Im Workshop ändert sie sich per Zuruf in wenigen Sekunden, jede Version bleibt erhalten, und fester Code prüft jede Version gegen die Rohdaten.
 
+**Live ausprobieren:** https://produktdaten-demo.vercel.app
+
 Das ist ein eigenes Beispiel von Marlon Weber, gebaut mit Claude Code. Produkte, Marken, Artikelnummern und EANs sind erfunden. Die EANs liegen im Nummernbereich 20, der für interne Nummern reserviert ist.
 
 ## Was der Prototyp zeigt
@@ -51,4 +53,4 @@ STUFE=schnell node scripts/test-aendern.mjs rucksack 0 5   # dasselbe mit Haiku
 
 ## Veröffentlichen
 
-Vercel ohne Framework: `public/` ist statisch, `api/aufbereiten.js` und `api/aendern.js` sind Funktionen. Der Schlüssel kommt als Umgebungsvariable `ANTHROPIC_API_KEY` in Vercel. Pro IP gibt es eine einfache Bremse (8 Aufbereitungen und 30 Änderungen in 10 Minuten), die eigentliche Grenze ist das Guthaben.
+Veröffentlicht mit `npx vercel deploy --prod` (Projekt `produktdaten-demo` im Team Streamminute, nicht mit GitHub verbunden). Vercel ohne Framework: `public/` ist statisch, `api/aufbereiten.js` und `api/aendern.js` sind Funktionen. Der Schlüssel kommt als Umgebungsvariable `ANTHROPIC_API_KEY` in Vercel. Pro IP gibt es eine einfache Bremse (8 Aufbereitungen und 30 Änderungen in 10 Minuten), die eigentliche Grenze ist das Guthaben.
